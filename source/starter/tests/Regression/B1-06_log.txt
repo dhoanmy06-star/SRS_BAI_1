@@ -1,0 +1,54 @@
+﻿PHPUnit 12.5.50 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.28
+Configuration: D:\3. N─âm III\KIß╗éM THß╗¼\SRS_BAI_1\source\starter\phpunit.xml
+
+.FF.....FF.                                                       11 / 11 (100%)
+
+Time: 00:00.043, Memory: 22.00 MB
+
+Registration Eligibility Service (Tests\Regression\RegistrationEligibilityService)
+ Γ£ö Evaluate registration eligibility with data set "TC01_du_dieu_kien_da_dat_tien_quyet"
+ Γ£ÿ Evaluate registration eligibility with data set "TC02_bien_tong_dung_30_khong_tien_quyet"
+   Γöé
+   Γöé Failed asserting that false is identical to true.
+   Γöé
+   Γöé D:\3. N─âm III\KIß╗éM THß╗¼\SRS_BAI_1\source\starter\tests\Regression\RegistrationEligibilityServiceTest.php:120
+   Γöé
+ Γ£ÿ Evaluate registration eligibility with data set "TC03_lich_tiep_giap_khong_trung"
+   Γöé
+   Γöé Failed asserting that false is identical to true.
+   Γöé
+   Γöé D:\3. N─âm III\KIß╗éM THß╗¼\SRS_BAI_1\source\starter\tests\Regression\RegistrationEligibilityServiceTest.php:120
+   Γöé
+ Γ£ö Evaluate registration eligibility with data set "TC04_current_credits_am"
+ Γ£ö Evaluate registration eligibility with data set "TC05_requested_credits_bang_0"
+ Γ£ö Evaluate registration eligibility with data set "TC06_vuot_bien_30_tin_chi"
+ Γ£ö Evaluate registration eligibility with data set "TC07_trung_lich_giao_mot_phan"
+ Γ£ö Evaluate registration eligibility with data set "TC08_thieu_hoc_phan_tien_quyet"
+ Γ£ÿ Evaluate registration eligibility with data set "TC09_uu_tien_vuot_tin_chi_truoc_trung_lich_va_tien_quyet"
+   Γöé
+   Γöé Failed asserting that two strings are identical.
+   Γöé --- Expected
+   Γöé +++ Actual
+   Γöé @@ @@
+   Γöé -'REG_CREDIT_LIMIT'
+   Γöé +'REG_SCHEDULE_CONFLICT'
+   Γöé
+   Γöé D:\3. N─âm III\KIß╗éM THß╗¼\SRS_BAI_1\source\starter\tests\Regression\RegistrationEligibilityServiceTest.php:121
+   Γöé
+ Γ£ÿ Evaluate registration eligibility with data set "TC10_uu_tien_input_tin_chi_sai_truoc_trung_lich"
+   Γöé
+   Γöé Failed asserting that two strings are identical.
+   Γöé --- Expected
+   Γöé +++ Actual
+   Γöé @@ @@
+   Γöé -'REG_CREDIT_INPUT'
+   Γöé +'REG_SCHEDULE_CONFLICT'
+   Γöé
+   Γöé D:\3. N─âm III\KIß╗éM THß╗¼\SRS_BAI_1\source\starter\tests\Regression\RegistrationEligibilityServiceTest.php:121
+   Γöé
+ Γ£ö Evaluate registration eligibility with data set "TC11_uu_tien_trung_lich_truoc_tien_quyet"
+
+FAILURES!
+Tests: 11, Assertions: 81, Failures: 4.
