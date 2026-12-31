@@ -1,0 +1,8 @@
+PASS: Đăng nhập thành công
+Số yêu cầu trước kiểm thử: 10
+PASS: Đã chọn nhận giấy qua email
+PASS: Đã xác nhận thông tin
+PASS: Hệ thống hiển thị thông báo thành công
+PASS: Tạo đúng 1 yêu cầu mới
+PASS: Trạng thái yêu cầu là pending
+PASS: B2-05-TC01 HOÀN THÀNH

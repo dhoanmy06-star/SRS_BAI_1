@@ -1,0 +1,8 @@
+PASS: Đăng nhập thành công
+PASS: Mở trang đăng ký giấy xác nhận
+Số yêu cầu trước kiểm thử: 11
+PASS: Đã nhập yêu cầu đăng ký trùng
+PASS: Hệ thống phát hiện yêu cầu đăng ký trùng
+Số yêu cầu sau kiểm thử: 11
+PASS: Không tạo thêm yêu cầu trùng
+PASS: B2-05-TC03 HOÀN THÀNH

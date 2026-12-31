@@ -1,0 +1,215 @@
+﻿
+  [39;41;1m FAIL [39;49;22m[39m Tests\Regression\InstallmentCalculatorTest[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mit splits the total exactly with data set " t c- b105-01: chia ─æß╗üu"[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mit splits the total exactly with data set " t c- b105-02: chia th├ánh mß╗Öt ─æß╗út"[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mit splits the total exactly with data set " t c- b105-03: tß╗òng tiß╗ün bß║▒ng 0"[39m
+  [31;1mΓ¿»[39;22m[90m [39m[90mit splits the total exactly with data set " t c- b105-04: chia c├│ sß╗æ d╞░"[39m
+  [31;1mΓ¿»[39;22m[90m [39m[90mit splits the total exactly with data set " t c- b105-05: sß╗æ tiß╗ün nhß╗Å h╞ín sß╗æ ─æß╗út"[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mit splits the total exactly with data set " t c- b105-06: chia th├ánh 12 ─æß╗út"[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mit splits the total exactly with data set " t c- b105-07: sß╗æ tiß╗ün lß╗¢n"[39m
+  [31;1mΓ¿»[39;22m[90m [39m[90mit splits the total exactly with data set " t c- b105-08: chia c├│ sß╗æ d╞░"[39m
+  [31;1mΓ¿»[39;22m[90m [39m[90mit splits the total exactly with data set " t c- b105-09: chia sß╗æ tiß╗ün nhß╗Å"[39m
+  [31;1mΓ¿»[39;22m[90m [39m[90mit splits the total exactly with data set " t c- b105-10: sß╗æ d╞░ 1"[39m
+  [31;1mΓ¿»[39;22m[90m [39m[90mit splits the total exactly with data set " t c- b105-11: chia th├ánh 11 ─æß╗út"[39m
+  [31;1mΓ¿»[39;22m[90m [39m[90mit splits the total exactly with data set " t c- b105-12: sß╗æ tiß╗ün 2 chia 3 ─æß╗út"[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mnegative total is rejected[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mzero installments are rejected[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mmore than twelve installments are rejected[39m
+  [31mΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ[39m  
+  [41;1m FAILED [49;22m [1mTests\Regression\InstallmentCalculatorTest[22m [90m>[39m it splits the total eΓÇª   
+[39;1m  Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 4,
++    0 => 3,
+     1 => 3,
+-    2 => 3,
++    2 => 4,
+ ][39;22m
+
+  at [32mtests\Regression\InstallmentCalculatorTest.php[39m:[32m73[39m
+     69Γûò         array $expected
+     70Γûò     ): void {
+     71Γûò         $result = (new InstallmentCalculator)->split($total, $parts);
+     72Γûò 
+  Γ₧£  73Γûò         $this->assertSame($expected, $result);
+     74Γûò         $this->assertSame($total, array_sum($result));
+     75Γûò         $this->assertCount($parts, $result);
+     76Γûò     }
+     77Γûò
+
+  [33m1   [39m[39;1mtests\Regression\InstallmentCalculatorTest.php[39;22m:[39;1m73[39;22m
+
+  [31mΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ[39m  
+  [41;1m FAILED [49;22m [1mTests\Regression\InstallmentCalculatorTest[22m [90m>[39m it splits the total eΓÇª   
+[39;1m  Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 1,
++    0 => 0,
+     1 => 1,
+-    2 => 0,
++    2 => 1,
+ ][39;22m
+
+  at [32mtests\Regression\InstallmentCalculatorTest.php[39m:[32m73[39m
+     69Γûò         array $expected
+     70Γûò     ): void {
+     71Γûò         $result = (new InstallmentCalculator)->split($total, $parts);
+     72Γûò 
+  Γ₧£  73Γûò         $this->assertSame($expected, $result);
+     74Γûò         $this->assertSame($total, array_sum($result));
+     75Γûò         $this->assertCount($parts, $result);
+     76Γûò     }
+     77Γûò
+
+  [33m1   [39m[39;1mtests\Regression\InstallmentCalculatorTest.php[39;22m:[39;1m73[39;22m
+
+  [31mΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ[39m  
+  [41;1m FAILED [49;22m [1mTests\Regression\InstallmentCalculatorTest[22m [90m>[39m it splits the total eΓÇª   
+[39;1m  Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 3,
++    0 => 2,
+     1 => 3,
+     2 => 3,
+-    3 => 2,
++    3 => 3,
+ ][39;22m
+
+  at [32mtests\Regression\InstallmentCalculatorTest.php[39m:[32m73[39m
+     69Γûò         array $expected
+     70Γûò     ): void {
+     71Γûò         $result = (new InstallmentCalculator)->split($total, $parts);
+     72Γûò 
+  Γ₧£  73Γûò         $this->assertSame($expected, $result);
+     74Γûò         $this->assertSame($total, array_sum($result));
+     75Γûò         $this->assertCount($parts, $result);
+     76Γûò     }
+     77Γûò
+
+  [33m1   [39m[39;1mtests\Regression\InstallmentCalculatorTest.php[39;22m:[39;1m73[39;22m
+
+  [31mΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ[39m  
+  [41;1m FAILED [49;22m [1mTests\Regression\InstallmentCalculatorTest[22m [90m>[39m it splits the total eΓÇª   
+[39;1m  Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 3,
+-    1 => 2,
++    0 => 2,
++    1 => 3,
+ ][39;22m
+
+  at [32mtests\Regression\InstallmentCalculatorTest.php[39m:[32m73[39m
+     69Γûò         array $expected
+     70Γûò     ): void {
+     71Γûò         $result = (new InstallmentCalculator)->split($total, $parts);
+     72Γûò 
+  Γ₧£  73Γûò         $this->assertSame($expected, $result);
+     74Γûò         $this->assertSame($total, array_sum($result));
+     75Γûò         $this->assertCount($parts, $result);
+     76Γûò     }
+     77Γûò
+
+  [33m1   [39m[39;1mtests\Regression\InstallmentCalculatorTest.php[39;22m:[39;1m73[39;22m
+
+  [31mΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ[39m  
+  [41;1m FAILED [49;22m [1mTests\Regression\InstallmentCalculatorTest[22m [90m>[39m it splits the total eΓÇª   
+[39;1m  Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 51,
+-    1 => 50,
++    0 => 50,
++    1 => 51,
+ ][39;22m
+
+  at [32mtests\Regression\InstallmentCalculatorTest.php[39m:[32m73[39m
+     69Γûò         array $expected
+     70Γûò     ): void {
+     71Γûò         $result = (new InstallmentCalculator)->split($total, $parts);
+     72Γûò 
+  Γ₧£  73Γûò         $this->assertSame($expected, $result);
+     74Γûò         $this->assertSame($total, array_sum($result));
+     75Γûò         $this->assertCount($parts, $result);
+     76Γûò     }
+     77Γûò
+
+  [33m1   [39m[39;1mtests\Regression\InstallmentCalculatorTest.php[39;22m:[39;1m73[39;22m
+
+  [31mΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ[39m  
+  [41;1m FAILED [49;22m [1mTests\Regression\InstallmentCalculatorTest[22m [90m>[39m it splits the total eΓÇª   
+[39;1m  Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 10,
++    0 => 9,
+     1 => 9,
+     2 => 9,
+     3 => 9,
+@@ @@
+     7 => 9,
+     8 => 9,
+     9 => 9,
+-    10 => 9,
++    10 => 10,
+ ][39;22m
+
+  at [32mtests\Regression\InstallmentCalculatorTest.php[39m:[32m73[39m
+     69Γûò         array $expected
+     70Γûò     ): void {
+     71Γûò         $result = (new InstallmentCalculator)->split($total, $parts);
+     72Γûò 
+  Γ₧£  73Γûò         $this->assertSame($expected, $result);
+     74Γûò         $this->assertSame($total, array_sum($result));
+     75Γûò         $this->assertCount($parts, $result);
+     76Γûò     }
+     77Γûò
+
+  [33m1   [39m[39;1mtests\Regression\InstallmentCalculatorTest.php[39;22m:[39;1m73[39;22m
+
+  [31mΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ[39m  
+  [41;1m FAILED [49;22m [1mTests\Regression\InstallmentCalculatorTest[22m [90m>[39m it splits the total eΓÇª   
+[39;1m  Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 1,
++    0 => 0,
+     1 => 1,
+-    2 => 0,
++    2 => 1,
+ ][39;22m
+
+  at [32mtests\Regression\InstallmentCalculatorTest.php[39m:[32m73[39m
+     69Γûò         array $expected
+     70Γûò     ): void {
+     71Γûò         $result = (new InstallmentCalculator)->split($total, $parts);
+     72Γûò 
+  Γ₧£  73Γûò         $this->assertSame($expected, $result);
+     74Γûò         $this->assertSame($total, array_sum($result));
+     75Γûò         $this->assertCount($parts, $result);
+     76Γûò     }
+     77Γûò
+
+  [33m1   [39m[39;1mtests\Regression\InstallmentCalculatorTest.php[39;22m:[39;1m73[39;22m
+
+
+  [90mTests:[39m    [31;1m7 failed[39;22m[90m,[39m[39m [39m[32;1m8 passed[39;22m[90m (25 assertions)[39m
+  [90mDuration:[39m [39m0.29s[39m
+

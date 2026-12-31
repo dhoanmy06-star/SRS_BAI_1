@@ -1,0 +1,9 @@
+PASS: Đăng nhập thành công
+PASS: Mở trang đăng ký giấy xác nhận
+Số yêu cầu trước kiểm thử: 11
+PASS: Đã nhập dữ liệu kiểm thử vào biểu mẫu
+PASS: Dữ liệu trước Reset đúng như mong đợi
+PASS: Đã thực hiện thao tác Reset
+PASS: Các trường nhập liệu đã được reset
+PASS: Lịch sử yêu cầu không thay đổi
+PASS: B2-05-TC02 HOÀN THÀNH

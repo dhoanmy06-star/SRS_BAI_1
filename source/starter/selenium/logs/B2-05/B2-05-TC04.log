@@ -1,0 +1,10 @@
+PASS: Đăng nhập thành công
+PASS: Mở trang đăng ký giấy xác nhận
+Số yêu cầu trước kiểm thử: 12
+PASS: Đã nhập thông tin đăng ký loại giấy khác
+Đã gửi yêu cầu đăng ký
+PASS: Hệ thống hiển thị thông báo thành công
+PASS: Tạo đúng 1 yêu cầu mới
+PASS: Loại giấy xác nhận là transcript
+PASS: Trạng thái yêu cầu là pending
+PASS: B2-05-TC04 HOÀN THÀNH

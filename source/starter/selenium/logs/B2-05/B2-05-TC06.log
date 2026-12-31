@@ -1,0 +1,20 @@
+Bắt đầu kiểm thử đồng thời TC06...
+PASS: Phiên 1 đăng nhập thành công
+PASS: Phiên 1 mở trang đăng ký
+PASS: Phiên 1 đã nhập thông tin
+PASS: Phiên 2 đăng nhập thành công
+PASS: Phiên 2 mở trang đăng ký
+PASS: Phiên 2 đã nhập thông tin
+READY: Phiên 1 chờ gửi yêu cầu
+READY: Phiên 2 chờ gửi yêu cầu
+SEND: Phiên 1 đã gửi yêu cầu
+SEND: Phiên 2 đã gửi yêu cầu
+PASS: Phiên 1 đăng ký thành công
+PASS: Phiên 2 bị từ chối đăng ký trùng
+
+========== TỔNG KẾT TC06 ==========
+Số phiên đăng ký thành công: 1
+Số phiên bị từ chối trùng: 1
+PASS: Chỉ một yêu cầu được tạo thành công
+PASS: Yêu cầu còn lại bị từ chối do trùng
+PASS: B2-05-TC06 HOÀN THÀNH

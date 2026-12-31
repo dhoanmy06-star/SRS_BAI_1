@@ -1,0 +1,10 @@
+PASS: Sinh viên SV002 đăng nhập thành công
+PASS: Mở trang đăng ký giấy xác nhận
+Số yêu cầu trước kiểm thử: 5
+PASS: Đã nhập thông tin đăng ký cùng loại giấy
+Đã gửi yêu cầu đăng ký
+PASS: Hệ thống hiển thị thông báo thành công
+PASS: Tạo đúng 1 yêu cầu mới
+PASS: Loại giấy xác nhận là enrollment
+PASS: Trạng thái yêu cầu là pending
+PASS: B2-05-TC05 HOÀN THÀNH
