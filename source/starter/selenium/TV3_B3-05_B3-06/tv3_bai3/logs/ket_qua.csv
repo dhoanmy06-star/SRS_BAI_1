@@ -1,0 +1,19 @@
+﻿TC ID,Trang thai,Ket qua thuc te,Ly do FAIL
+TC-CS-01,PASS,"mong doi 12 lop, thuc te 12: ['BG101-01', 'BG102-01', 'BG103-01', 'BG104-01', 'BG105-01', 'HP101', 'HP102', 'HP201', 'HP301', 'TV3A-01', 'TV3A-02', 'TV3B-01']",
+TC-CS-02,PASS,"1 active + 1 cancelled, hien thi 1/2",
+TC-CS-03,PASS,"tu khoa 'TV3A-02': mong doi ['TV3A-02'], thuc te ['TV3A-02']",
+TC-CS-04,PASS,"tu khoa 'TV3B': mong doi ['TV3B-01'], thuc te ['TV3B-01']",
+TC-CS-05,PASS,"tu khoa 'Chuyên đề Alpha': mong doi ['TV3A-01', 'TV3A-02'], thuc te ['TV3A-01', 'TV3A-02']",
+TC-CS-06,PASS,"so lop=0, thong bao='Không tìm thấy lớp phù hợp.'",
+TC-CS-07,PASS,sau khi xoa loc: 12 lop,
+TC-CS-08,PASS,"{'si_so': 1, 'suc_chua': 2, 'trang_thai': 'Còn chỗ', 'nut': 'bam_duoc'}",
+TC-CS-09,PASS,"{'si_so': 2, 'suc_chua': 2, 'trang_thai': 'Đã đầy', 'nut': 'bi_khoa'}",
+TC-RG-01,PASS,"bi chuyen den /login; truoc {'tong_dang_ky': 24, 'si_so': 1, 'hoa_don': [(1350000, 1350000, 'unpaid')]}; sau {'tong_dang_ky': 24, 'si_so': 1, 'hoa_don': [(1350000, 1350000, 'unpaid')]}",
+TC-RG-02,PASS,"truoc: {'tong_dang_ky': 24, 'si_so': 1, 'hoa_don': [(1350000, 1350000, 'unpaid')]} | sau:   {'tong_dang_ky': 24, 'si_so': 1, 'hoa_don': [(1350000, 1350000, 'unpaid')]} | thong bao loi: 'Cần kiểm tra lại REG_NOT_PUBLISHED: Lớp học phần chưa được công bố.' | thong bao thanh cong: ''",
+TC-RG-03,PASS,"truoc: {'tong_dang_ky': 24, 'si_so': 1, 'hoa_don': [(1350000, 1350000, 'unpaid')]} | sau:   {'tong_dang_ky': 24, 'si_so': 1, 'hoa_don': [(1350000, 1350000, 'unpaid')]} | thong bao loi: 'Cần kiểm tra lại REG_TERM_INACTIVE: Học kỳ này không phải học kỳ đăng ký hiện tại.' | thong bao thanh cong: ''",
+TC-RG-04,PASS,"truoc: {'tong_dang_ky': 24, 'si_so': 1, 'hoa_don': [(1350000, 1350000, 'unpaid')]} | sau:   {'tong_dang_ky': 24, 'si_so': 1, 'hoa_don': [(1350000, 1350000, 'unpaid')]} | thong bao loi: 'Cần kiểm tra lại REG_TERM_CLOSED: Đợt đăng ký hiện không mở.' | thong bao thanh cong: ''",
+TC-RG-05,PASS,"truoc: {'tong_dang_ky': 24, 'si_so': 1, 'hoa_don': [(1350000, 1350000, 'unpaid')]} | sau:   {'tong_dang_ky': 25, 'si_so': 2, 'hoa_don': [(2700000, 2700000, 'unpaid')]}",
+TC-RG-06,PASS,"nut bi khoa; truoc {'tong_dang_ky': 24, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}; sau {'tong_dang_ky': 24, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}",
+TC-RG-07,FAIL,"truoc: {'tong_dang_ky': 24, 'si_so': 3, 'hoa_don': [(1350000, 1350000, 'unpaid')]} | sau:   {'tong_dang_ky': 25, 'si_so': 4, 'hoa_don': [(2700000, 2700000, 'unpaid')]} | thong bao loi: '' | thong bao thanh cong: 'Thành công Đăng ký học phần thành công.'","Du lieu bi thay doi: truoc {'tong_dang_ky': 24, 'si_so': 3, 'hoa_don': [(1350000, 1350000, 'unpaid')]}, sau {'tong_dang_ky': 25, 'si_so': 4, 'hoa_don': [(2700000, 2700000, 'unpaid')]}"
+TC-RG-08,FAIL,"truoc: {'tong_dang_ky': 24, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]} | sau:   {'tong_dang_ky': 25, 'si_so': 3, 'hoa_don': [(2700000, 2700000, 'unpaid')]} | thong bao loi: '' | thong bao thanh cong: 'Thành công Đăng ký học phần thành công.'","Du lieu bi thay doi: truoc {'tong_dang_ky': 24, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}, sau {'tong_dang_ky': 25, 'si_so': 3, 'hoa_don': [(2700000, 2700000, 'unpaid')]}"
+TC-RG-09,FAIL,"truoc: {'tong_dang_ky': 25, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]} | sau:   {'tong_dang_ky': 26, 'si_so': 3, 'hoa_don': [(2700000, 2700000, 'unpaid')]} | thong bao loi: '' | thong bao thanh cong: 'Thành công Đăng ký học phần thành công.'","Du lieu bi thay doi: truoc {'tong_dang_ky': 25, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}, sau {'tong_dang_ky': 26, 'si_so': 3, 'hoa_don': [(2700000, 2700000, 'unpaid')]}"

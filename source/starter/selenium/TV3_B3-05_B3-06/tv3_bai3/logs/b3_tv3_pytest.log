@@ -1,0 +1,186 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /home/claude/bai3/selenium/tv3_bai3
+configfile: pytest.ini
+plugins: platformdirs-4.13.0
+collecting ... collected 18 items
+
+test_b3_05_search.py::test_cs01_danh_sach PASSED                         [  5%]
+test_b3_05_search.py::test_cs02_si_so_khong_tinh_dang_ky_huy PASSED      [ 11%]
+test_b3_05_search.py::test_cs03_theo_ma_lop PASSED                       [ 16%]
+test_b3_05_search.py::test_cs04_theo_ma_mon PASSED                       [ 22%]
+test_b3_05_search.py::test_cs05_theo_ten_mon PASSED                      [ 27%]
+test_b3_05_search.py::test_cs06_khong_khop PASSED                        [ 33%]
+test_b3_05_search.py::test_cs07_xoa_loc PASSED                           [ 38%]
+test_b3_05_search.py::test_cs08_con_mot_cho PASSED                       [ 44%]
+test_b3_05_search.py::test_cs09_day PASSED                               [ 50%]
+test_b3_06_reject.py::test_rg01_khach PASSED                             [ 55%]
+test_b3_06_reject.py::test_rg02_04_doi_dieu_kien[chua_cong_bo] PASSED    [ 61%]
+test_b3_06_reject.py::test_rg02_04_doi_dieu_kien[ky_khac] PASSED         [ 66%]
+test_b3_06_reject.py::test_rg02_04_doi_dieu_kien[dong_dot] PASSED        [ 72%]
+test_b3_06_reject.py::test_rg05_con_mot_cho PASSED                       [ 77%]
+test_b3_06_reject.py::test_rg06_day_nut_bi_khoa PASSED                   [ 83%]
+test_b3_06_reject.py::test_rg07_08_may_chu_phai_tu_choi[vuot_si_so] FAILED [ 88%]
+test_b3_06_reject.py::test_rg07_08_may_chu_phai_tu_choi[bo_khoa_nut] FAILED [ 94%]
+test_b3_06_reject.py::test_rg09_nguoi_khac_lay_cho_cuoi FAILED           [100%]
+
+=================================== FAILURES ===================================
+________________ test_rg07_08_may_chu_phai_tu_choi[vuot_si_so] _________________
+
+sections = <pages.SectionsPage object at 0x7f92c605d730>
+db = <db.DB object at 0x7f92c5e84b60>
+tc = <conftest.tc.<locals>.TC object at 0x7f92c605ecc0>, ma = 'TC-RG-07'
+code = 'TV3B-01'
+
+    @pytest.mark.parametrize("ma, code", [("TC-RG-07", "TV3B-01"), ("TC-RG-08", "TV3A-02")],
+                             ids=["vuot_si_so", "bo_khoa_nut"])
+    def test_rg07_08_may_chu_phai_tu_choi(sections, db, tc, ma, code):
+        t = tc(ma)
+        sections.search(code)
+        before = db.snapshot(code)
+        t.shot("truoc")
+        sections.click_and_wait(sections.unlock(code))
+>       assert_rejected(sections, db, t, code, before)
+
+test_b3_06_reject.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+sections = <pages.SectionsPage object at 0x7f92c605d730>
+db = <db.DB object at 0x7f92c5e84b60>
+t = <conftest.tc.<locals>.TC object at 0x7f92c605ecc0>, code = 'TV3B-01'
+before = {'tong_dang_ky': 24, 'si_so': 3, 'hoa_don': [(1350000, 1350000, 'unpaid')]}
+
+    def assert_rejected(sections, db, t, code, before):
+        after = db.snapshot(code)
+        message = sections.alert("danger")
+        t.note(f"truoc: {before}")
+        t.note(f"sau:   {after}")
+        t.note(f"thong bao loi: '{message}' | thong bao thanh cong: '{sections.alert('success')}'")
+>       assert after == before, f"Du lieu bi thay doi: truoc {before}, sau {after}"
+E       AssertionError: Du lieu bi thay doi: truoc {'tong_dang_ky': 24, 'si_so': 3, 'hoa_don': [(1350000, 1350000, 'unpaid')]}, sau {'tong_dang_ky': 25, 'si_so': 4, 'hoa_don': [(2700000, 2700000, 'unpaid')]}
+E       assert {'tong_dang_k...0, 'unpaid')]} == {'tong_dang_k...0, 'unpaid')]}
+E         
+E         Differing items:
+E         {'si_so': 4} != {'si_so': 3}
+E         {'hoa_don': [(2700000, 2700000, 'unpaid')]} != {'hoa_don': [(1350000, 1350000, 'unpaid')]}
+E         {'tong_dang_ky': 25} != {'tong_dang_ky': 24}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_b3_06_reject.py:13: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     tv3:conftest.py:85 === TC-RG-07 | test_rg07_08_may_chu_phai_tu_choi[vuot_si_so]
+INFO     tv3:conftest.py:75   anh: screenshots/TC-RG-07_truoc.png
+INFO     tv3:conftest.py:90   truoc: {'tong_dang_ky': 24, 'si_so': 3, 'hoa_don': [(1350000, 1350000, 'unpaid')]}
+INFO     tv3:conftest.py:90   sau:   {'tong_dang_ky': 25, 'si_so': 4, 'hoa_don': [(2700000, 2700000, 'unpaid')]}
+INFO     tv3:conftest.py:90   thong bao loi: '' | thong bao thanh cong: 'Thành công Đăng ký học phần thành công.'
+________________ test_rg07_08_may_chu_phai_tu_choi[bo_khoa_nut] ________________
+
+sections = <pages.SectionsPage object at 0x7f92c5f9eff0>
+db = <db.DB object at 0x7f92c6046660>
+tc = <conftest.tc.<locals>.TC object at 0x7f92c6047920>, ma = 'TC-RG-08'
+code = 'TV3A-02'
+
+    @pytest.mark.parametrize("ma, code", [("TC-RG-07", "TV3B-01"), ("TC-RG-08", "TV3A-02")],
+                             ids=["vuot_si_so", "bo_khoa_nut"])
+    def test_rg07_08_may_chu_phai_tu_choi(sections, db, tc, ma, code):
+        t = tc(ma)
+        sections.search(code)
+        before = db.snapshot(code)
+        t.shot("truoc")
+        sections.click_and_wait(sections.unlock(code))
+>       assert_rejected(sections, db, t, code, before)
+
+test_b3_06_reject.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+sections = <pages.SectionsPage object at 0x7f92c5f9eff0>
+db = <db.DB object at 0x7f92c6046660>
+t = <conftest.tc.<locals>.TC object at 0x7f92c6047920>, code = 'TV3A-02'
+before = {'tong_dang_ky': 24, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}
+
+    def assert_rejected(sections, db, t, code, before):
+        after = db.snapshot(code)
+        message = sections.alert("danger")
+        t.note(f"truoc: {before}")
+        t.note(f"sau:   {after}")
+        t.note(f"thong bao loi: '{message}' | thong bao thanh cong: '{sections.alert('success')}'")
+>       assert after == before, f"Du lieu bi thay doi: truoc {before}, sau {after}"
+E       AssertionError: Du lieu bi thay doi: truoc {'tong_dang_ky': 24, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}, sau {'tong_dang_ky': 25, 'si_so': 3, 'hoa_don': [(2700000, 2700000, 'unpaid')]}
+E       assert {'tong_dang_k...0, 'unpaid')]} == {'tong_dang_k...0, 'unpaid')]}
+E         
+E         Differing items:
+E         {'si_so': 3} != {'si_so': 2}
+E         {'hoa_don': [(2700000, 2700000, 'unpaid')]} != {'hoa_don': [(1350000, 1350000, 'unpaid')]}
+E         {'tong_dang_ky': 25} != {'tong_dang_ky': 24}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_b3_06_reject.py:13: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     tv3:conftest.py:85 === TC-RG-08 | test_rg07_08_may_chu_phai_tu_choi[bo_khoa_nut]
+INFO     tv3:conftest.py:75   anh: screenshots/TC-RG-08_truoc.png
+INFO     tv3:conftest.py:90   truoc: {'tong_dang_ky': 24, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}
+INFO     tv3:conftest.py:90   sau:   {'tong_dang_ky': 25, 'si_so': 3, 'hoa_don': [(2700000, 2700000, 'unpaid')]}
+INFO     tv3:conftest.py:90   thong bao loi: '' | thong bao thanh cong: 'Thành công Đăng ký học phần thành công.'
+______________________ test_rg09_nguoi_khac_lay_cho_cuoi _______________________
+
+sections = <pages.SectionsPage object at 0x7f92c6046840>
+db = <db.DB object at 0x7f92c5e85130>
+tc = <conftest.tc.<locals>.TC object at 0x7f92c5e87c80>
+
+    def test_rg09_nguoi_khac_lay_cho_cuoi(sections, db, tc):
+        """TC bo sung: khong sua HTML, cho cuoi bi lay sau khi trang da mo."""
+        t = tc("TC-RG-09")
+        sections.search("TV3A-01")
+        button = sections.button("TV3A-01")
+        t.shot("truoc")
+        db.register("sv004", "TV3A-01")
+        before = db.snapshot("TV3A-01")
+        sections.click_and_wait(button)
+>       assert_rejected(sections, db, t, "TV3A-01", before)
+
+test_b3_06_reject.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+sections = <pages.SectionsPage object at 0x7f92c6046840>
+db = <db.DB object at 0x7f92c5e85130>
+t = <conftest.tc.<locals>.TC object at 0x7f92c5e87c80>, code = 'TV3A-01'
+before = {'tong_dang_ky': 25, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}
+
+    def assert_rejected(sections, db, t, code, before):
+        after = db.snapshot(code)
+        message = sections.alert("danger")
+        t.note(f"truoc: {before}")
+        t.note(f"sau:   {after}")
+        t.note(f"thong bao loi: '{message}' | thong bao thanh cong: '{sections.alert('success')}'")
+>       assert after == before, f"Du lieu bi thay doi: truoc {before}, sau {after}"
+E       AssertionError: Du lieu bi thay doi: truoc {'tong_dang_ky': 25, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}, sau {'tong_dang_ky': 26, 'si_so': 3, 'hoa_don': [(2700000, 2700000, 'unpaid')]}
+E       assert {'tong_dang_k...0, 'unpaid')]} == {'tong_dang_k...0, 'unpaid')]}
+E         
+E         Differing items:
+E         {'si_so': 3} != {'si_so': 2}
+E         {'hoa_don': [(2700000, 2700000, 'unpaid')]} != {'hoa_don': [(1350000, 1350000, 'unpaid')]}
+E         {'tong_dang_ky': 26} != {'tong_dang_ky': 25}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_b3_06_reject.py:13: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     tv3:conftest.py:85 === TC-RG-09 | test_rg09_nguoi_khac_lay_cho_cuoi
+INFO     tv3:conftest.py:75   anh: screenshots/TC-RG-09_truoc.png
+INFO     tv3:conftest.py:90   truoc: {'tong_dang_ky': 25, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}
+INFO     tv3:conftest.py:90   sau:   {'tong_dang_ky': 26, 'si_so': 3, 'hoa_don': [(2700000, 2700000, 'unpaid')]}
+INFO     tv3:conftest.py:90   thong bao loi: '' | thong bao thanh cong: 'Thành công Đăng ký học phần thành công.'
+--- generated xml file: /home/claude/bai3/selenium/tv3_bai3/logs/b3_tv3.xml ----
+=========================== short test summary info ============================
+FAILED test_b3_06_reject.py::test_rg07_08_may_chu_phai_tu_choi[vuot_si_so] - ...
+FAILED test_b3_06_reject.py::test_rg07_08_may_chu_phai_tu_choi[bo_khoa_nut]
+FAILED test_b3_06_reject.py::test_rg09_nguoi_khac_lay_cho_cuoi - AssertionErr...
+=================== 3 failed, 15 passed in 96.58s (0:01:36) ====================

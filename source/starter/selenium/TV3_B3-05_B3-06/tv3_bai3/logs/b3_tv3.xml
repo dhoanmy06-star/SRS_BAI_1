@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="18" time="96.583" timestamp="2027-01-02T05:46:05.825085+00:00" hostname="vm"><testcase classname="test_b3_05_search" name="test_cs01_danh_sach" time="5.376" /><testcase classname="test_b3_05_search" name="test_cs02_si_so_khong_tinh_dang_ky_huy" time="4.858" /><testcase classname="test_b3_05_search" name="test_cs03_theo_ma_lop" time="4.763" /><testcase classname="test_b3_05_search" name="test_cs04_theo_ma_mon" time="4.906" /><testcase classname="test_b3_05_search" name="test_cs05_theo_ten_mon" time="4.768" /><testcase classname="test_b3_05_search" name="test_cs06_khong_khop" time="4.751" /><testcase classname="test_b3_05_search" name="test_cs07_xoa_loc" time="5.196" /><testcase classname="test_b3_05_search" name="test_cs08_con_mot_cho" time="5.216" /><testcase classname="test_b3_05_search" name="test_cs09_day" time="5.475" /><testcase classname="test_b3_06_reject" name="test_rg01_khach" time="4.120" /><testcase classname="test_b3_06_reject" name="test_rg02_04_doi_dieu_kien[chua_cong_bo]" time="5.601" /><testcase classname="test_b3_06_reject" name="test_rg02_04_doi_dieu_kien[ky_khac]" time="5.983" /><testcase classname="test_b3_06_reject" name="test_rg02_04_doi_dieu_kien[dong_dot]" time="6.063" /><testcase classname="test_b3_06_reject" name="test_rg05_con_mot_cho" time="6.187" /><testcase classname="test_b3_06_reject" name="test_rg06_day_nut_bi_khoa" time="5.664" /><testcase classname="test_b3_06_reject" name="test_rg07_08_may_chu_phai_tu_choi[vuot_si_so]" time="5.379"><failure message="AssertionError: Du lieu bi thay doi: truoc {'tong_dang_ky': 24, 'si_so': 3, 'hoa_don': [(1350000, 1350000, 'unpaid')]}, sau {'tong_dang_ky': 25, 'si_so': 4, 'hoa_don': [(2700000, 2700000, 'unpaid')]}&#10;assert {'tong_dang_k...0, 'unpaid')]} == {'tong_dang_k...0, 'unpaid')]}&#10;  &#10;  Differing items:&#10;  {'si_so': 4} != {'si_so': 3}&#10;  {'hoa_don': [(2700000, 2700000, 'unpaid')]} != {'hoa_don': [(1350000, 1350000, 'unpaid')]}&#10;  {'tong_dang_ky': 25} != {'tong_dang_ky': 24}&#10;  &#10;[+3 more lines; full report in element text]">sections = &lt;pages.SectionsPage object at 0x7f92c605d730&gt;
+db = &lt;db.DB object at 0x7f92c5e84b60&gt;
+tc = &lt;conftest.tc.&lt;locals&gt;.TC object at 0x7f92c605ecc0&gt;, ma = 'TC-RG-07'
+code = 'TV3B-01'
+
+    @pytest.mark.parametrize("ma, code", [("TC-RG-07", "TV3B-01"), ("TC-RG-08", "TV3A-02")],
+                             ids=["vuot_si_so", "bo_khoa_nut"])
+    def test_rg07_08_may_chu_phai_tu_choi(sections, db, tc, ma, code):
+        t = tc(ma)
+        sections.search(code)
+        before = db.snapshot(code)
+        t.shot("truoc")
+        sections.click_and_wait(sections.unlock(code))
+&gt;       assert_rejected(sections, db, t, code, before)
+
+test_b3_06_reject.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+sections = &lt;pages.SectionsPage object at 0x7f92c605d730&gt;
+db = &lt;db.DB object at 0x7f92c5e84b60&gt;
+t = &lt;conftest.tc.&lt;locals&gt;.TC object at 0x7f92c605ecc0&gt;, code = 'TV3B-01'
+before = {'tong_dang_ky': 24, 'si_so': 3, 'hoa_don': [(1350000, 1350000, 'unpaid')]}
+
+    def assert_rejected(sections, db, t, code, before):
+        after = db.snapshot(code)
+        message = sections.alert("danger")
+        t.note(f"truoc: {before}")
+        t.note(f"sau:   {after}")
+        t.note(f"thong bao loi: '{message}' | thong bao thanh cong: '{sections.alert('success')}'")
+&gt;       assert after == before, f"Du lieu bi thay doi: truoc {before}, sau {after}"
+E       AssertionError: Du lieu bi thay doi: truoc {'tong_dang_ky': 24, 'si_so': 3, 'hoa_don': [(1350000, 1350000, 'unpaid')]}, sau {'tong_dang_ky': 25, 'si_so': 4, 'hoa_don': [(2700000, 2700000, 'unpaid')]}
+E       assert {'tong_dang_k...0, 'unpaid')]} == {'tong_dang_k...0, 'unpaid')]}
+E         
+E         Differing items:
+E         {'si_so': 4} != {'si_so': 3}
+E         {'hoa_don': [(2700000, 2700000, 'unpaid')]} != {'hoa_don': [(1350000, 1350000, 'unpaid')]}
+E         {'tong_dang_ky': 25} != {'tong_dang_ky': 24}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_b3_06_reject.py:13: AssertionError</failure></testcase><testcase classname="test_b3_06_reject" name="test_rg07_08_may_chu_phai_tu_choi[bo_khoa_nut]" time="5.415"><failure message="AssertionError: Du lieu bi thay doi: truoc {'tong_dang_ky': 24, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}, sau {'tong_dang_ky': 25, 'si_so': 3, 'hoa_don': [(2700000, 2700000, 'unpaid')]}&#10;assert {'tong_dang_k...0, 'unpaid')]} == {'tong_dang_k...0, 'unpaid')]}&#10;  &#10;  Differing items:&#10;  {'si_so': 3} != {'si_so': 2}&#10;  {'hoa_don': [(2700000, 2700000, 'unpaid')]} != {'hoa_don': [(1350000, 1350000, 'unpaid')]}&#10;  {'tong_dang_ky': 25} != {'tong_dang_ky': 24}&#10;  &#10;[+3 more lines; full report in element text]">sections = &lt;pages.SectionsPage object at 0x7f92c5f9eff0&gt;
+db = &lt;db.DB object at 0x7f92c6046660&gt;
+tc = &lt;conftest.tc.&lt;locals&gt;.TC object at 0x7f92c6047920&gt;, ma = 'TC-RG-08'
+code = 'TV3A-02'
+
+    @pytest.mark.parametrize("ma, code", [("TC-RG-07", "TV3B-01"), ("TC-RG-08", "TV3A-02")],
+                             ids=["vuot_si_so", "bo_khoa_nut"])
+    def test_rg07_08_may_chu_phai_tu_choi(sections, db, tc, ma, code):
+        t = tc(ma)
+        sections.search(code)
+        before = db.snapshot(code)
+        t.shot("truoc")
+        sections.click_and_wait(sections.unlock(code))
+&gt;       assert_rejected(sections, db, t, code, before)
+
+test_b3_06_reject.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+sections = &lt;pages.SectionsPage object at 0x7f92c5f9eff0&gt;
+db = &lt;db.DB object at 0x7f92c6046660&gt;
+t = &lt;conftest.tc.&lt;locals&gt;.TC object at 0x7f92c6047920&gt;, code = 'TV3A-02'
+before = {'tong_dang_ky': 24, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}
+
+    def assert_rejected(sections, db, t, code, before):
+        after = db.snapshot(code)
+        message = sections.alert("danger")
+        t.note(f"truoc: {before}")
+        t.note(f"sau:   {after}")
+        t.note(f"thong bao loi: '{message}' | thong bao thanh cong: '{sections.alert('success')}'")
+&gt;       assert after == before, f"Du lieu bi thay doi: truoc {before}, sau {after}"
+E       AssertionError: Du lieu bi thay doi: truoc {'tong_dang_ky': 24, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}, sau {'tong_dang_ky': 25, 'si_so': 3, 'hoa_don': [(2700000, 2700000, 'unpaid')]}
+E       assert {'tong_dang_k...0, 'unpaid')]} == {'tong_dang_k...0, 'unpaid')]}
+E         
+E         Differing items:
+E         {'si_so': 3} != {'si_so': 2}
+E         {'hoa_don': [(2700000, 2700000, 'unpaid')]} != {'hoa_don': [(1350000, 1350000, 'unpaid')]}
+E         {'tong_dang_ky': 25} != {'tong_dang_ky': 24}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_b3_06_reject.py:13: AssertionError</failure></testcase><testcase classname="test_b3_06_reject" name="test_rg09_nguoi_khac_lay_cho_cuoi" time="5.910"><failure message="AssertionError: Du lieu bi thay doi: truoc {'tong_dang_ky': 25, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}, sau {'tong_dang_ky': 26, 'si_so': 3, 'hoa_don': [(2700000, 2700000, 'unpaid')]}&#10;assert {'tong_dang_k...0, 'unpaid')]} == {'tong_dang_k...0, 'unpaid')]}&#10;  &#10;  Differing items:&#10;  {'si_so': 3} != {'si_so': 2}&#10;  {'hoa_don': [(2700000, 2700000, 'unpaid')]} != {'hoa_don': [(1350000, 1350000, 'unpaid')]}&#10;  {'tong_dang_ky': 26} != {'tong_dang_ky': 25}&#10;  &#10;[+3 more lines; full report in element text]">sections = &lt;pages.SectionsPage object at 0x7f92c6046840&gt;
+db = &lt;db.DB object at 0x7f92c5e85130&gt;
+tc = &lt;conftest.tc.&lt;locals&gt;.TC object at 0x7f92c5e87c80&gt;
+
+    def test_rg09_nguoi_khac_lay_cho_cuoi(sections, db, tc):
+        """TC bo sung: khong sua HTML, cho cuoi bi lay sau khi trang da mo."""
+        t = tc("TC-RG-09")
+        sections.search("TV3A-01")
+        button = sections.button("TV3A-01")
+        t.shot("truoc")
+        db.register("sv004", "TV3A-01")
+        before = db.snapshot("TV3A-01")
+        sections.click_and_wait(button)
+&gt;       assert_rejected(sections, db, t, "TV3A-01", before)
+
+test_b3_06_reject.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+sections = &lt;pages.SectionsPage object at 0x7f92c6046840&gt;
+db = &lt;db.DB object at 0x7f92c5e85130&gt;
+t = &lt;conftest.tc.&lt;locals&gt;.TC object at 0x7f92c5e87c80&gt;, code = 'TV3A-01'
+before = {'tong_dang_ky': 25, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}
+
+    def assert_rejected(sections, db, t, code, before):
+        after = db.snapshot(code)
+        message = sections.alert("danger")
+        t.note(f"truoc: {before}")
+        t.note(f"sau:   {after}")
+        t.note(f"thong bao loi: '{message}' | thong bao thanh cong: '{sections.alert('success')}'")
+&gt;       assert after == before, f"Du lieu bi thay doi: truoc {before}, sau {after}"
+E       AssertionError: Du lieu bi thay doi: truoc {'tong_dang_ky': 25, 'si_so': 2, 'hoa_don': [(1350000, 1350000, 'unpaid')]}, sau {'tong_dang_ky': 26, 'si_so': 3, 'hoa_don': [(2700000, 2700000, 'unpaid')]}
+E       assert {'tong_dang_k...0, 'unpaid')]} == {'tong_dang_k...0, 'unpaid')]}
+E         
+E         Differing items:
+E         {'si_so': 3} != {'si_so': 2}
+E         {'hoa_don': [(2700000, 2700000, 'unpaid')]} != {'hoa_don': [(1350000, 1350000, 'unpaid')]}
+E         {'tong_dang_ky': 26} != {'tong_dang_ky': 25}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+test_b3_06_reject.py:13: AssertionError</failure></testcase></testsuite></testsuites>
